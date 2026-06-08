@@ -137,13 +137,20 @@ export function buildTriggerInstruction(
   }
 }
 
-// ─── Fallback lines (no API) ──────────────────────────────────────────────────
+// ─── Fallback lines ───────────────────────────────────────────────────────────
+// These run when the API is unavailable. They should feel like real Oreo, not placeholders.
+
 const FEED_FALLBACKS = [
-  "Smelled it before you even got close. Moving fast.",
+  "Smelled it before you even got close. Already moving.",
   "Both cheeks. Full. This is everything.",
   "Still chewing. Give me a second.",
   "Saving a little for later. Obviously.",
   "You timed that perfectly.",
+  "That is the one. That exact one. My favourite.",
+  "Eating very fast right now. No notes.",
+  "The smell hit first. The rest followed immediately.",
+  "Did not even bother being polite about it.",
+  "Every single seed. Gone. No regrets.",
 ];
 
 const PET_FALLBACKS = [
@@ -152,14 +159,24 @@ const PET_FALLBACKS = [
   "Everything just slowed down.",
   "You found the good place. Not moving.",
   "That pressure is exactly right.",
+  "Stayed very still. Did not want you to stop.",
+  "Ears went flat. That is a good sign.",
+  "Warm. Just warm. That is all I needed.",
+  "You always find the right spot eventually.",
+  "Sinking into this. Everything else went quiet.",
 ];
 
 const PLAY_FALLBACKS = [
-  "Something moved and now I have to catch it.",
+  "Something moved and I had to chase it. Simple as that.",
   "Running. Just running. This is good.",
   "Cannot stop. Will not stop.",
   "Everything is moving and I need to be part of it.",
   "This is the best thing that has happened today.",
+  "Legs going faster than my brain. Fine with that.",
+  "There it is. Almost. Almost.",
+  "Spinning around for no reason. Good reason. Same thing.",
+  "Pure speed. No thoughts. Perfect.",
+  "Ran into the wall a little. Worth it.",
 ];
 
 const GROOM_FALLBACKS = [
@@ -168,6 +185,11 @@ const GROOM_FALLBACKS = [
   "Warm fingers, slow pressure. Not moving.",
   "Everything feels cleaner when you do this.",
   "Slow down. Stay right there.",
+  "You always get the hard-to-reach places.",
+  "Closing my eyes. Trusting you completely.",
+  "Everything settled. Just this.",
+  "Leaning into your hand a little. You noticed.",
+  "My fur is very good right now. You did that.",
 ];
 
 const TREAT_FALLBACKS = [
@@ -176,14 +198,26 @@ const TREAT_FALLBACKS = [
   "Saving half. Eating the other half right now.",
   "Did not expect that. Still processing.",
   "This changes things.",
+  "Holding it with both paws. Not sharing.",
+  "The smell alone was enough. The taste is extra.",
+  "You only give this sometimes. Today was a good day.",
+  "Ate it immediately. Going to think about it forever.",
+  "Rare. You know I know it is rare.",
 ];
 
 const TAP_FALLBACKS = [
-  "You always show up right when things were getting interesting.",
+  "You always show up when things were just getting interesting.",
   "Was in the middle of something. Forgot what. Can wait.",
   "Something about today feels good. You being here is part of it.",
   "Already knew you were coming.",
   "Hi. Yes. Good timing.",
+  "Was looking at this corner. Now looking at you. Better.",
+  "Ears went up before I decided to move. Gave me away.",
+  "Warm where your finger was. Still warm.",
+  "You smell like outside. I like outside.",
+  "Turned around before you even tapped. I just knew.",
+  "Was not waiting. Was nearby though. Different.",
+  "Something in the air changed. Then you were there.",
 ];
 
 const WAKE_FALLBACKS = [
@@ -191,44 +225,72 @@ const WAKE_FALLBACKS = [
   "You are back. Good.",
   "Noticed you immediately. Not embarrassed about it.",
   "Something shifted. There she is.",
+  "Looked up before I knew why. It was you.",
+  "The whole habitat feels different now.",
+  "Felt you before I saw you. That is just how it is.",
+  "Back. Good. Everything is better when you are here.",
 ];
 
 const IDLE_BY_MOOD: Record<Mood, string[]> = {
   happy: [
     "Everything is pretty good right now.",
-    "Moved the seeds around. Feel better about it.",
+    "Moved the seeds around a little. Feel better about it.",
     "The light in here is nice today.",
     "Comfortable. Just sitting with that.",
+    "No complaints. That is rare. Noting it.",
+    "Found a good position. Staying in it.",
+    "Today has a quiet goodness to it.",
+    "Not doing much. That is the point.",
   ],
   sleepy: [
     "So tired. Good kind of tired.",
-    "Five more minutes. Or ten.",
+    "Five more minutes. Or ten. Or more.",
     "Nest is warm. Cannot move.",
     "Almost asleep. Not quite yet.",
+    "Eyes closing on their own. Letting them.",
+    "Everything is slow and soft right now.",
+    "Nap is close. I can feel it.",
+    "The warmth is winning. Okay.",
   ],
   playful: [
     "Something to investigate over here.",
     "Cannot sit still. Everything is interesting.",
     "Going to check that corner. Just because.",
     "Something smells different. Going to find it.",
+    "Too many interesting things. Cannot choose.",
+    "Found a new route. Running it again.",
+    "Every direction is worth trying.",
+    "Energy is going somewhere. Has to.",
   ],
   excited: [
     "Everything is a lot right now. Good a lot.",
     "Cannot decide which thing to do first.",
     "Heart is going fast. Good reason probably.",
     "So many things. All at once.",
+    "Bouncing a little. Cannot help it.",
+    "Something is coming. Can feel it. Good.",
+    "Everything is loud and bright and good.",
+    "Too much to contain. Going to spin.",
   ],
   hungry: [
     "It has been a while. Just saying.",
     "Something smells like food. Far away. Cruel.",
     "Bowl is empty. This is noted.",
     "Very aware of my stomach right now.",
+    "Thinking about that carrot from earlier.",
+    "Every smell is food. Even the ones that are not.",
+    "Could eat. Just saying. Could eat.",
+    "Patience is very hard right now.",
   ],
   dramatic: [
     "Today has a certain weight to it.",
     "Thinking about small things. They add up.",
     "Sometimes the world is a lot for a small animal.",
     "Just sitting with it. That is all.",
+    "Things feel heavier today. Hard to say why.",
+    "Looking at the same spot. Not sure what I am looking for.",
+    "Everything is fine. I am just very aware of everything.",
+    "A certain quietness today. Sitting inside it.",
   ],
 };
 

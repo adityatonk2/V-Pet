@@ -10,7 +10,16 @@ export interface SpeechBubble {
   loading?: boolean;
 }
 
-async function fetchAILine(
+// Tried in order — first success wins, silent fallback if all fail
+const FREE_MODELS = [
+  'google/gemma-4-31b-it:free',
+  'google/gemma-4-26b-a4b-it:free',
+  'nvidia/nemotron-3-super-120b-a12b:free',
+  'qwen/qwen3-next-80b-a3b-instruct:free',
+];
+
+async function tryModel(
+  model: string,
   systemPrompt: string,
   userMessage: string,
   orKey: string,
@@ -24,7 +33,7 @@ async function fetchAILine(
       'X-Title': 'Oreo',
     },
     body: JSON.stringify({
-      model: 'google/gemma-4-31b-it:free',
+      model,
       messages: [
         { role: 'system', content: systemPrompt },
         { role: 'user',   content: userMessage },
@@ -33,17 +42,26 @@ async function fetchAILine(
       temperature: 0.95,
     }),
   });
-
-  if (!res.ok) {
-    const body = await res.text().catch(() => '');
-    console.error('[Oreo AI] OpenRouter error', res.status, body);
-    throw new Error(`or ${res.status}`);
-  }
-
+  if (!res.ok) throw new Error(`${res.status}`);
   const data = await res.json();
   const text = (data.choices?.[0]?.message?.content ?? '').trim();
-  if (!text) throw new Error('empty response');
+  if (!text) throw new Error('empty');
   return text;
+}
+
+async function fetchAILine(
+  systemPrompt: string,
+  userMessage: string,
+  orKey: string,
+): Promise<string> {
+  for (const model of FREE_MODELS) {
+    try {
+      return await tryModel(model, systemPrompt, userMessage, orKey);
+    } catch {
+      // try next model silently
+    }
+  }
+  throw new Error('all models failed');
 }
 
 interface Options {

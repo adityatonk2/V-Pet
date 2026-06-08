@@ -33,20 +33,25 @@ const MOOD_GLOW: Record<Mood, string> = {
 };
 
 // ─── Thinking bubble ─────────────────────────────────────────────────────────
+// All animations use motion.g wrappers — never animate SVG geometric attrs (r, cx, cy)
 function ThinkingBubble() {
   return (
     <g>
-      {/* Tiny rising dots */}
-      <motion.circle cx={128} cy={50} r={3}
-        fill="#F9A8D4"
-        animate={{ opacity: [0.25, 1, 0.25], r: [2.2, 3.6, 2.2] }}
+      {/* Tiny rising dots — motion.g handles opacity/scale, static circle inside */}
+      <motion.g
+        style={{ transformOrigin: '128px 50px' }}
+        animate={{ opacity: [0.25, 1, 0.25], scale: [0.7, 1.3, 0.7] }}
         transition={{ duration: 1.1, repeat: Infinity, delay: 0 }}
-      />
-      <motion.circle cx={141} cy={34} r={4.5}
-        fill="#D8B4FE"
-        animate={{ opacity: [0.25, 1, 0.25], r: [3.5, 5.2, 3.5] }}
+      >
+        <circle cx={128} cy={50} r={3} fill="#F9A8D4" />
+      </motion.g>
+      <motion.g
+        style={{ transformOrigin: '141px 34px' }}
+        animate={{ opacity: [0.25, 1, 0.25], scale: [0.7, 1.2, 0.7] }}
         transition={{ duration: 1.1, repeat: Infinity, delay: 0.18 }}
-      />
+      >
+        <circle cx={141} cy={34} r={4.5} fill="#D8B4FE" />
+      </motion.g>
 
       {/* Cloud bubble — gently floats */}
       <motion.g animate={{ y: [0, -5, 0] }} transition={{ duration: 2.3, repeat: Infinity, ease: 'easeInOut' }}>
@@ -55,25 +60,21 @@ function ThinkingBubble() {
         <circle  cx={152} cy={21} r={20} fill="white" opacity={0.97} />
         <circle  cx={194} cy={19} r={20} fill="white" opacity={0.97} />
         <circle  cx={172} cy={0}  r={17} fill="white" opacity={0.97} />
-        {/* Soft border */}
         <ellipse cx={174} cy={16} rx={35} ry={23} fill="none" stroke="rgba(210,170,240,0.35)" strokeWidth={1.2} />
 
-        {/* Color-cycling dots */}
-        <motion.circle cx={158} cy={16} r={5.5}
-          animate={{ fill: ['#FCA5C0', '#C084FC', '#93C5FD', '#FCA5C0'] }}
-          transition={{ duration: 2.1, repeat: Infinity, ease: 'linear', delay: 0 }}
-        />
-        <motion.circle cx={174} cy={12} r={5.5}
-          animate={{ fill: ['#C084FC', '#93C5FD', '#FCA5C0', '#C084FC'] }}
-          transition={{ duration: 2.1, repeat: Infinity, ease: 'linear', delay: 0.7 }}
-        />
-        <motion.circle cx={190} cy={16} r={5.5}
-          animate={{ fill: ['#93C5FD', '#FCA5C0', '#C084FC', '#93C5FD'] }}
-          transition={{ duration: 2.1, repeat: Infinity, ease: 'linear', delay: 1.4 }}
-        />
+        {/* Color-cycling dots — use motion.g with CSS fill, static circle inside */}
+        <motion.g animate={{ color: ['#FCA5C0', '#C084FC', '#93C5FD', '#FCA5C0'] }} transition={{ duration: 2.1, repeat: Infinity, ease: 'linear', delay: 0 }}>
+          <circle cx={158} cy={16} r={5.5} fill="currentColor" />
+        </motion.g>
+        <motion.g animate={{ color: ['#C084FC', '#93C5FD', '#FCA5C0', '#C084FC'] }} transition={{ duration: 2.1, repeat: Infinity, ease: 'linear', delay: 0.7 }}>
+          <circle cx={174} cy={12} r={5.5} fill="currentColor" />
+        </motion.g>
+        <motion.g animate={{ color: ['#93C5FD', '#FCA5C0', '#C084FC', '#93C5FD'] }} transition={{ duration: 2.1, repeat: Infinity, ease: 'linear', delay: 1.4 }}>
+          <circle cx={190} cy={16} r={5.5} fill="currentColor" />
+        </motion.g>
       </motion.g>
 
-      {/* Orbiting ✦ sparkle — translates around bubble center (174, 11) */}
+      {/* Orbiting ✦ sparkle */}
       <motion.g
         animate={{ x: [40, 0, -40, 0, 40], y: [0, 38, 0, -38, 0] }}
         transition={{ duration: 3.6, repeat: Infinity, ease: 'linear' }}
